@@ -1,0 +1,38 @@
+[
+  {
+    "id": "b1a7c9e2-4f8d-41a3-9c2b-111111111101",
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "year": 2008,
+    "isRead": true,
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "updatedAt": "2026-12-01T10:00:00.000Z"
+  },
+  {
+    "id": "b1a7c9e2-4f8d-41a3-9c2b-111111111102",
+    "title": "The Pragmatic Programmer",
+    "author": "Andrew Hunt",
+    "year": 1999,
+    "isRead": true,
+    "createdAt": "2026-12-02T11:30:00.000Z",
+    "updatedAt": "2026-12-02T11:30:00.000Z"
+  },
+  {
+    "id": "b1a7c9e2-4f8d-41a3-9c2b-111111111103",
+    "title": "Design Patterns",
+    "author": "Erich Gamma",
+    "year": 1994,
+    "isRead": false,
+    "createdAt": "2026-12-03T14:15:00.000Z",
+    "updatedAt": "2026-12-03T14:15:00.000Z"
+  },
+  {
+    "id": "b1a7c9e2-4f8d-41a3-9c2b-111111111104",
+    "title": "You Don't Know JS Yet",
+    "author": "Kyle Simpson",
+    "year": 2020,
+    "isRead": false,
+    "createdAt": "2026-12-04T09:45:00.000Z",
+    "updatedAt": "2026-12-04T09:45:00.000Z"
+  }
+]
