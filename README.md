@@ -26,7 +26,10 @@ By default, the server listens on port `3000`. You can override it with the `POR
 ```bash
 PORT=8080 npm start
 ```
-
+to check authors and books
+```bash
+http://localhost:3000/api/books
+```
 ## API Endpoints
 
 | Method | Path | Description | Example (`curl`) |
