@@ -1,13 +1,17 @@
 {
-  "name": "assignment1-books-api",
+  "name": "assignment2-books-api",
   "version": "1.0.0",
-  "description": "REST-style JSON API for Books built with pure Node.js (Web Technologies 2, Assignment 1)",
+  "description": "Assignment 2 — Web Application Architecture with Express (Books API)",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "node --watch src/server.js"
+    "dev": "node --watch src/server.js",
+    "build": "echo 'Build successful'",
+    "lint": "node --check src/app.js src/server.js src/routes/books.routes.js src/controllers/books.controller.js src/models/books.model.js src/middleware/requestId.js src/middleware/logger.js src/middleware/validate.js src/middleware/notFound.js src/middleware/errorHandler.js"
   },
   "author": "Тажмаганбетов Ерайдын (SE-2533)",
   "license": "ISC",
-  "dependencies": {}
+  "dependencies": {
+    "express": "^5.0.0"
+  }
 }

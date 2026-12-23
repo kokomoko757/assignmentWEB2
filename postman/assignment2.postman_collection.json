@@ -1,0 +1,168 @@
+{
+  "info": {
+    "name": "Assignment 2 - Books API with Express (Variant 1)",
+    "description": "Postman collection v2.1 for SE-2533 Тажмаганбетов Ерайдын (ID: 254501, Variant 1: Books). Contains all CRUD endpoints, filter endpoint, and 5 mandatory error test cases.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "bookId",
+      "value": "b1a7c9e2-4f8d-41a3-9c2b-111111111101"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. GET API Info",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/"
+      }
+    },
+    {
+      "name": "2. GET All Books",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/books"
+      }
+    },
+    {
+      "name": "3. GET Books Filtered by Author",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/books?author=Robert%20C.%20Martin"
+      }
+    },
+    {
+      "name": "4. GET Book by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/books/{{bookId}}"
+      }
+    },
+    {
+      "name": "5. POST Create Book",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Introduction to Algorithms\",\n  \"author\": \"Thomas H. Cormen\",\n  \"year\": 2022,\n  \"isRead\": false\n}"
+        },
+        "url": "{{baseUrl}}/api/books"
+      }
+    },
+    {
+      "name": "6. PUT Replace Book",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Clean Code (2nd Reading)\",\n  \"author\": \"Robert C. Martin\",\n  \"year\": 2008,\n  \"isRead\": true\n}"
+        },
+        "url": "{{baseUrl}}/api/books/{{bookId}}"
+      }
+    },
+    {
+      "name": "7. PATCH Update Book",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"isRead\": true\n}"
+        },
+        "url": "{{baseUrl}}/api/books/b1a7c9e2-4f8d-41a3-9c2b-111111111103"
+      }
+    },
+    {
+      "name": "8. DELETE Book",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/books/b1a7c9e2-4f8d-41a3-9c2b-111111111105"
+      }
+    },
+    {
+      "name": "Error 1: Invalid JSON in Request Body (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{invalid json"
+        },
+        "url": "{{baseUrl}}/api/books"
+      }
+    },
+    {
+      "name": "Error 2: Validation Error (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"author\": \"\",\n  \"year\": 1200,\n  \"isRead\": \"yes\"\n}"
+        },
+        "url": "{{baseUrl}}/api/books"
+      }
+    },
+    {
+      "name": "Error 3: Record Not Found (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/books/non-existent-id"
+      }
+    },
+    {
+      "name": "Error 4: Unsupported Method (405)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/books"
+      }
+    },
+    {
+      "name": "Error 5: Unknown Path (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/unknown-endpoint"
+      }
+    }
+  ]
+}
